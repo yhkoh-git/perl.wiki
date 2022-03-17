@@ -11,6 +11,18 @@ $perl -pi.bak -e 's/touch/rough/' file
 -e 또는 -E : 실행할 명령, -E는 좀 더 확장된 명령을 쓰게 해 준다.
 -n : -p와 같지만 print명령이 빠져 있다.
 
+# simplest one-liner program
+   perl -e 'print "hello world!\n"'
+
+# add first and penultimate columns
+   perl -lane 'print $F[0] + $F[-2]'
+
+# just lines 15 to 17
+   perl -ne 'print if 15 .. 17' *.pod
+
+# in-place edit of *.c files changing all foo to bar
+   perl -p -i.bak -e 's/\bfoo\b/bar/g' *.c
+
 
 [https://m.blog.naver.com/whdgml1996/222036754903   ----------------------------------------
 
