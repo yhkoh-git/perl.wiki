@@ -5,11 +5,11 @@
 
 perl one-liner
 
-$perl -pi.bak -e 's/touch/rough/' file
--p : while(<>){....} continue { print or die "$!\n";}
--i : stout으로 출력하지 않고 입력받은 파일에 직접 수정작업을 한다.
+$perl -i.bak -pe 's/touch/rough/' file
+-i(in-place edit) : stout으로 출력하지 않고 입력받은 파일에 직접 수정작업을 한다.
      단, -i.bak 등으로 조정하면 입력받은 파일은 수정되고, 수정되기 이전 원본은 "*.bak"파일로 보존한다.
--e 또는 -E : 실행할 명령, -E는 좀 더 확장된 명령을 쓰게 해 준다.
+-p(print) : while(<>){....} continue { print or die "$!\n";}
+-e(execute) 또는 -E : 실행할 명령, -E는 좀 더 확장된 명령을 쓰게 해 준다.
 -n : -p와 같지만 print명령이 빠져 있다.
 
 # simplest one-liner program
@@ -23,6 +23,38 @@ $perl -pi.bak -e 's/touch/rough/' file
 
 # in-place edit of *.c files changing all foo to bar
    perl -p -i.bak -e 's/\bfoo\b/bar/g' *.c
+
+$perl -ne "print if ( /search/ )" inputfile.txt > outputfile.txt
+
+-----------------------------------------------------
+perl oneliner도 awk처럼 BEGIN END블럭을 사용가능합니다.
+
+cat xxx | perl -lne 'if (/[0-9]+m(.+)s/) { $s+=$1; } END { print $s/$. }'
+
+$s변수에 매칭된 숫자가 누적되고 
+모든 라인을 읽은 후 END 블럭에서 $.으로 현재 라인번호를 담고 있으니 
+END블럭에서는 맨마지막 라인번호가 들어가게 되니 평균이 구해집니다.
+
+그리고 perl one liner에서 a(autosplit) 옵션은 읽은 라인의 필드를 공백(명시적으로 지정하지 않을경우)으로 분리하는 옵션으로 
+위의 경우에는 필요가 없는 옵션입니다.
+
+perl에 -lane을 붙이면 grep처럼 쓸 수 있는데... 
+알다시피 perl의 regular expression에서 match되는 것은 숫자 변수가 붙으니까...
+
+-------------------------------------------------------
+특정 문자열이 있는 경우 반복되는 파일이름을 인쇄하고자 할 경우
+
+$perl -ne 'print $ARGV[0] if(/needle/)' haystack.txt
+-n 또는 -p 스위치를 사용할 때 ARGV 가 채워지지 않기 때문에이 방법은 작동하지 않습니다. 이 문제를 해결할 방법이 있습니까?
+즉, $ARGV[0] 을 사용하면 실제 파일 이름이 표시되지 않습니다. 이는 액세스되기 전에 제거되어 $ARGV 저장되기 때문입니다.
+
+$perl -lne 'print $ARGV if(/needle/)' haystack.txt
+-l : 인쇄물에 개행문자를 추가
+
+$ARGV : Contains the name of the current file when reading from <> .
+
+$ARGV 와 $ARGV[0]은 두 가지 변수입니다. 
+$ARGV[0]은 @ARGV 배열의 첫 번째 요소를 참조하는 반면 $ARGV는 완전히 다른 변수인 스칼라입니다.
 
 
 [https://m.blog.naver.com/whdgml1996/222036754903   ----------------------------------------
