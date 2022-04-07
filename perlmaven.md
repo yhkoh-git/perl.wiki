@@ -40,8 +40,8 @@ my $data = slurp($file);
 print $data;
  
 $data =~ s/Java\s+is\s+Hot/Jabba The Hutt/g;
+
 say '-' x 30;
- 
 print $data;
  
 sub slurp {
@@ -51,5 +51,5 @@ sub slurp {
     my $cont = <$fh>;
     close $fh;
     return $cont;
-
+}
 
